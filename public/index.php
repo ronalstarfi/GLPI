@@ -1,7 +1,8 @@
 <?php
-session_start();
-session_write_close(); // Libera el bloqueo de sesión en XAMPP para evitar que se quede cargando
-// include(__DIR__ . '/../config/conexion.php'); // Descomentar cuando la DB exista
+// session_start();
+// session_write_close(); 
+// include(__DIR__ . '/../config/conexion.php'); 
+
 
 $pageTitle = "GLPI - Sistema de Tickets";
 ?>
@@ -136,6 +137,6 @@ $pageTitle = "GLPI - Sistema de Tickets";
 
   <!-- Scripts traídos de la estructura -->
   <script src="assets/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/js/main.js"></script>
+  <!-- <script src="assets/js/main.js"></script> -->
 </body>
 </html>
