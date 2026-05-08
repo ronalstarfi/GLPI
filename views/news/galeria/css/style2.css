@@ -1,0 +1,782 @@
+body {
+    font-family: 'Georama',sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+/*Aqui empieza el Header*/
+.abrir-menu,
+.cerrar-menu {
+    display: none;
+}
+
+.transparente {
+    visibility: hidden;
+}
+
+.opaco img {
+    filter: brightness(55%);
+    filter: contrast(55%);
+    fill-opacity: 20%;
+}
+
+
+
+@media screen and (max-width:890px) {
+
+    .abrir-menu {
+        color: #ffff;
+    }
+
+    .abrir-menu,
+    .cerrar-menu {
+        display: block;
+        border: 0;
+
+        font-size: 1.8rem;
+        background-color: transparent;
+    }
+
+    .nav-link {
+        padding: 20px;
+        color: black;
+    }
+
+
+
+
+    .nav {
+        opacity: 0;
+        visibility: hidden;
+        display: flex;
+        position: fixed;
+        flex-direction: column;
+        align-items: end;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        background-color: white;
+        padding: 2rem;
+        box-shadow: 0 0 0 1000vmax rgba(0, 0, 0, .5);
+        z-index: 4;
+        transform: translateX(100%);
+        transition: opacity 0.35s cubic-bezier(.4, 0, .2, 1),
+            transform 0.35s cubic-bezier(.4, 0, .2, 1),
+            visibility 0.35s cubic-bezier(.4, 0, .2, 1);
+        overflow-y: auto;
+    }
+
+    .nav.visible {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(0);
+    }
+
+    .logo {
+        max-height: 30%;
+        position: relative;
+    }
+}
+
+/* Icono de flecha más visible y moderno */
+.nav-item.dropdown>.nav-link::after {
+    border-top-color: #ffffff;
+    border-width: 6px 6px 0 6px;
+    margin-left: 8px;
+    transition: transform 0.3s ease, border-top-color 0.3s;
+}
+
+/* En pantallas pequeñas, la flecha se vuelve negra */
+@media (max-width: 890px) {
+    .nav-item.dropdown>.nav-link::after {
+        border-top-color: #000000;
+    }
+}
+
+/* Cambia el color de la flecha al hacer hover en el enlace */
+.nav-item.dropdown>.nav-link:hover::after {
+    border-top-color: #FFC907;
+    /* color de hover */
+}
+
+.nav-item.dropdown>.nav-link.active::after {
+    border-top-color: #FFC907;
+    /* color cuando está activo */
+}
+
+/* Rotar flecha al abrir dropdown */
+.nav-item.dropdown.show>.nav-link::after {
+    transform: rotate(180deg);
+}
+
+/* Estilo para el menú desplegable */
+.dropdown-menu {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(127, 238, 136, 0.527);
+    padding: 10px 0;
+    min-width: 220px;
+    border: none;
+    font-family: 'Georama', sans-serif;
+}
+
+/* Estilo para los ítems del menú */
+.dropdown-item {
+    color: #313131;
+    font-weight: 600;
+    padding: 10px 25px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    border-radius: 8px;
+    font-family: 'Georama', sans-serif;
+}
+
+/* Hover en ítems del menú */
+.dropdown-item:hover,
+.dropdown-item:focus {
+    background-color: #123b01;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+
+header {
+    background: linear-gradient(90deg,
+            #123b01 100%);
+    padding: 15px 30px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    flex-direction: column;
+}
+
+
+nav ul.nav li.nav-item a.nav-link {
+    font-weight: 600;
+    color: #d3d3d3;
+    transition: color 0.3s ease, border-bottom 0.3s ease;
+    position: relative;
+}
+
+nav ul.nav li.nav-item a.nav-link:hover,
+nav ul.nav li.nav-item a.nav-link.active {
+    color: #FFC907;
+}
+
+
+
+.nav-underline {
+    text-decoration: none;
+    padding: 15px 20px 15px 20px;
+    color: #F8F8FF;
+    margin: 4px;
+    font-size: large;
+    font-family: 'Georama', sans-serif;
+}
+
+.logo {
+    max-height: 90px;
+    width: auto;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0);
+}
+
+.backgroundcintillo {
+    background-color: #ffffff;
+    max-height: 155px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.cintillo {
+    margin: 0 auto;
+        align-items: center;
+    max-height: 100px;
+    width: 90%;
+    border-radius: 1px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0);
+}
+
+/* Más grande en pantallas pequeñas */
+@media (max-width: 768px) {
+    .cintillo {
+        width: 60%;
+        max-height: 180px;
+        padding: 15px 25px;
+    }
+}
+
+@media (max-width: 480px) {
+    .cintillo {
+        width: 60%;
+        max-height: 100px;
+        padding: 18px 10px;
+    }
+
+    .logo {
+        max-height: 50px;
+        width: auto;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0);
+    }
+}
+
+.gallery-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 20px auto;
+}
+
+
+.create-news-btn {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    margin-left: 20px;
+}
+
+
+/* Estilos para el lightbox (generalmente los proporciona la librería Featherlight) */
+/* No necesitas añadir mucho aquí a menos que quieras personalizar su apariencia. */
+
+/* --- Estilos base (mantén los anteriores y añade/modifica estos) --- */
+body {
+    font-family: "Georama", sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+
+
+.event-category-section {
+    margin-bottom: 40px;
+    padding: 8px;
+    background-color: none;
+    border-radius: 0px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.event-category-section h2 {
+    text-align: left;
+    color: #960202;
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+    padding-bottom: 10px;
+}
+
+/* --- Estilos del carrusel --- */
+.carousel-wrapper {
+    all: unset;
+    position: relative;
+    display: flex;
+    /* Para alinear el contenedor del carrusel y los botones */
+    align-items: center;
+    /* Centrar verticalmente los botones */
+    margin: 0;
+    width: 100%;
+    /* El carrusel ocupa todo el ancho del container */
+}
+
+.carousel-container {
+    all: unset;
+    overflow: hidden;
+    /* Oculta las tarjetas que están fuera de vista */
+    flex-grow: 1;
+    /* Permite que el contenedor del carrusel ocupe el espacio */
+}
+
+.carousel-track {
+    all: unset;
+    display: flex;
+    /* Mantiene las tarjetas en una fila horizontal */
+   
+    /* Reduce el espacio entre tarjetas */
+    transition: transform 0.5s ease-in-out;
+    /* Animación de deslizamiento */
+}
+
+
+.carousel-item {
+    all: unset;
+    flex: 0 0 40%;
+    /* Muestra 2.5 tarjetas por vista (más anchas) */
+    max-width: 40%;
+    /* Asegura que cada item ocupe su espacio */
+    box-sizing: border-box;
+    padding: 4px;
+    /* Menos espacio interno para reducir el blanco */
+    background-color: transparent;
+    border-radius: 8px;
+    overflow: hidden;
+    text-align: center;
+    transition: transform 0.2s ease-in-out;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Ajustes para la imagen dentro del carrusel */
+/* Especificidad aumentada para evitar interferencias con otros estilos */
+.carousel-item img {
+    width: 100%;
+    max-width: 100%;
+    height: 320px;
+    object-fit: cover;
+    display: block;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: transform 0.2s;
+}
+
+.carousel-item img:hover {
+    transform: scale(1.03);
+}
+
+.carousel-item .event-info {
+    padding: 12px 8px 8px 8px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    font-size: 0.92rem;
+    background: none;
+}
+
+.detalles {
+    display: none;
+    position: absolute;
+    top: 230px;
+    right: 10px;
+    z-index: 2;
+    background-color: rgba(0, 0, 0, 0.3);
+    border-radius: 6px;
+    color: white;
+    opacity: 1;
+    border: none;
+    padding: 2px;
+    cursor: pointer;
+    font-size: 1.5rem;
+    z-index: 2;
+    transition: background-color 0.3s ease;
+}
+
+.detalles:hover {
+    background-color: rgba(0, 0, 0, 0.5);
+
+}
+
+.carousel-item h3 {
+    font-size: 1rem;
+    margin: 0 0 3px;
+    color: #151516;
+    line-height: 1.1;
+}
+
+.carousel-item h2 {
+    font-size: 0.80rem;
+    margin: 0 0 3px;
+    color: rgba(56, 52, 52, 0.76);
+    font-weight: bold;
+    line-height: 1.1;
+}
+
+.overlay-text {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: none;
+  color: #fff;
+  padding: 10px;
+  box-sizing: border-box;
+  text-align: left;
+  opacity: 0;
+  transition: opacity 0.3s;
+  /* Asegura que los hijos absolutos se posicionen respecto a este contenedor */
+  pointer-events: none; /* Para que solo los elementos interactivos reciban clic */
+}
+
+.event-card a {
+  position: relative;
+  display: block;
+}
+
+.event-card a:hover .overlay-text{
+  opacity: 1;
+}
+
+.overlay-text h3,
+.overlay-text h2 {
+    text-shadow:
+    -1px -1px 0 #000,  
+     1px -1px 0 #000,
+    -1px  1px 0 #000,
+     1px  1px 0 #000;
+  text-align: left;
+  text-decoration: none !important;
+  font-weight: bold;
+}
+
+.overlay-text h2 {
+  font-size: 1rem;
+  margin: 0 0 3px;
+  color: #ffffffb7;
+}
+
+.overlay-text h3 {
+  color: #fff;  
+  font-size: 1.2rem;
+  margin: 0 0 3px;
+}
+
+.event-card a,
+.event-card a:visited,
+.event-card a:active,
+.event-card a:hover {
+  color: inherit;
+  outline: none;
+}
+
+.event-card:hover .detalles{
+    display: block;
+}
+
+.carousel-item .event-date {
+    font-size: 0.78rem;
+    color: #ffffff;
+    margin-bottom: 6px;
+}
+
+.carousel-item .event-link {
+    display: inline-block;
+    background-color: #28a745;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 4px;
+    text-decoration: none;
+    margin-top: 6px;
+    transition: background-color 0.2s;
+    font-size: 0.82rem;
+}
+
+.carousel-item .event-link:hover {
+    background-color: #218838;
+}
+
+/* --- Estilos de los botones de navegación --- */
+.carousel-button {
+    all: unset;
+    background-color: rgba(0, 0, 0, 0.5);
+    /* Fondo semitransparente */
+    color: white;
+    border: none;
+    padding: 15px 10px;
+    cursor: pointer;
+    font-size: 1.5rem;
+    z-index: 2;
+    /* Asegura que estén por encima de las tarjetas */
+    border-radius: 5px;
+    margin: 0 10px;
+    /* Espacio entre el botón y el carrusel */
+    transition: background-color 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.carousel-button:hover {
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+.carousel-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+/* Alternativa con icono de Font Awesome */
+.carousel-button:disabled::after {
+  content: "⚠️";
+  position: absolute;
+  left: 50%;
+  top: -20px;
+  transform: translateX(-50%);
+  font-size: 1.2rem;
+  opacity: 0;
+  transition: opacity 0.3s;
+  cursor: none;
+}
+
+.carousel-button:disabled:hover::after {
+  opacity: 1;
+}
+
+.btn-borrar {
+    pointer-events: auto;
+    margin-top: 5px;
+    float: left;
+    font-size: 0.9rem;
+    background-color: #e74c3c;
+    color: white;
+    padding: 5px 10px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-borrar:hover {
+    background-color: #c0392b;
+}
+
+
+.menu-acciones {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  pointer-events: auto; /* Permite interacción con el menú */
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+
+
+
+.btn-menu {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.7rem;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+
+.btn-menu:hover,
+.btn-menu:focus {
+  outline: none;
+}
+
+.menu-opciones {
+  display: none;
+  position: absolute;
+  top: 32px;
+  right: 0;
+  background: #222;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  padding: 6px 0;
+  min-width: 110px;
+  z-index: 10;
+}
+
+.menu-opciones form {
+  margin: 0;
+}
+
+.menu-opciones .btn-borrar {
+  width: 100%;
+  background: none;
+  color: #d9534f;
+  border: none;
+  padding: 8px 16px;
+  text-align: left;
+  cursor: pointer;
+  font-size: 1rem;
+  border-radius: 0;
+  transition: background 0.2s;
+}
+
+.menu-opciones .btn-borrar:hover {
+  background: #d9534f;
+  color: #fff;
+}
+
+/* --- Media Queries para Responsividad (Opcional, pero recomendado) --- */
+@media (max-width: 768px) {
+    .carousel-item {
+        flex: 0 0 70%;
+        /* Muestra 1.4 tarjetas en tablets (más anchas) */
+        max-width: 70%;
+    }
+    .carousel-item img {
+        height: 200px;
+    }
+    .carousel-button {
+        font-size: 1.2rem;
+        padding: 10px 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .carousel-item {
+        flex: 0 0 100%;
+        /* Muestra 1 tarjeta en móviles */
+        max-width: 100%;
+    }
+    .carousel-item img {
+        height: 150px;
+    }
+    .carousel-button {
+        font-size: 1rem;
+        padding: 8px 6px;
+    }
+    .carousel-wrapper {
+        margin: 0 10px;
+        /* Reduce márgenes laterales en móviles */
+    }
+}
+
+   /* Estilos base */
+ .modal { 
+     display: none; 
+     position: fixed; 
+     z-index: 1000; 
+     left: 0; 
+     top: 0; 
+     width: 100%; 
+     height: 100%; 
+     background-color: rgba(0,0,0,0.5); 
+     overflow: auto; 
+ } 
+
+ .admin-container { 
+     max-width: 600px; 
+     margin: 50px auto; 
+     background-color: white; 
+     padding: 30px; 
+     border-radius: 8px; 
+     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+     animation: animatetop 0.3s; 
+ } 
+
+ .admin-container h1 { 
+     text-align: center; 
+     color: #007bff; 
+     margin-bottom: 30px; 
+ } 
+
+ .admin-container form label { 
+     display: block; 
+     margin-bottom: 5px; 
+     font-weight: bold; 
+ } 
+
+ /* --- MEJORA: Box-sizing y unificación de inputs --- */
+ .admin-container form input[type="text"], 
+ .admin-container form textarea, 
+ .admin-container form input[type="file"], 
+ .admin-container form select,
+ .admin-container form input[type="date"] { /* Se unifica el input de fecha */
+     width: 100%; /* Ahora ocupa el 100% del contenedor del formulario */
+     padding: 10px; 
+     margin-bottom: 15px; 
+     border: 1px solid #ddd; 
+     border-radius: 4px; 
+     box-sizing: border-box; /* El padding y borde no aumentan el ancho */
+ }
+
+ .admin-container form textarea { 
+     resize: vertical; 
+     min-height: 80px; 
+ } 
+
+ .admin-container form button { 
+     background-color: #28a745; 
+     color: white; 
+     padding: 10px 20px; 
+     border: none; 
+     border-radius: 5px; 
+     cursor: pointer; 
+     font-size: 1rem; 
+     width: 100%; 
+ } 
+
+ .admin-container form button:hover { 
+     background-color: #218838; 
+ }
+
+ .btn-volver, .btn-editar { 
+     background-color: #3498db; 
+     color: white; 
+     padding: 8px 16px; 
+     border: none; 
+     border-radius: 4px; 
+     text-decoration: none; 
+     cursor: pointer; 
+     display: inline-block; 
+     margin-bottom: 10px; 
+ } 
+
+ .btn-volver:hover, .btn-editar:hover { /* Corregido: el hover se aplica a ambos */
+     background-color: #2980b9; 
+ } 
+
+ /* Clases para mensajes de estado */
+ .message { 
+     padding: 10px; 
+     margin-bottom: 20px; 
+     border-radius: 5px; 
+     text-align: center; 
+ } 
+
+ .message.success { 
+     background-color: #d4edda; 
+     color: #155724; 
+     border: 1px solid #c3e6cb;
+ } 
+
+ .message.error { 
+     background-color: #f8d7da; 
+     color: #721c24; 
+     border: 1px solid #f5c6cb;
+ } 
+ 
+  .mensaje {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+  }
+
+  /* Mensajes */
+  .mensaje,
+  .error {
+    padding: 10px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+  }
+ 
+ /* Ya no se necesita el estilo específico para input[type="date"] */
+ /* Se eliminó el estilo anterior que tenía un ancho fijo */
+
+ /* --- MEJORA: Media Query para dispositivos móviles --- */
+ @media screen and (max-width: 600px) {
+     .admin-container {
+         margin: 20px 10px; /* Menos margen vertical, pequeño margen horizontal */
+         padding: 20px; /* Menos relleno interno */
+     }
+
+     .admin-container h1 {
+         font-size: 1.5rem; /* Título ligeramente más pequeño */
+         margin-bottom: 20px;
+     }
+ }
